@@ -1,0 +1,5 @@
+{
+ "name": "watx-wsi-record",
+ "private": true,
+ "dependencies": {"ethers": "^6"}
+}
