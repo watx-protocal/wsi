@@ -5,6 +5,7 @@
 import argparse
 import hashlib
 import json
+import time
 import urllib.request
 from pathlib import Path
 
@@ -40,8 +41,16 @@ def main():
           f"coverage {s['coverage']:.1%}")
     print("country file sha256", hashlib.sha256(csv.encode()).hexdigest())
     if a.compare:
-        with urllib.request.urlopen(urllib.request.Request(PUBLISHED, headers={"User-Agent": "wsi-recompute"}), timeout=60) as r:
-            pub = json.load(r)
+        pub = None
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(PUBLISHED, headers={"User-Agent": "wsi-recompute"}), timeout=60) as r:
+                    pub = json.load(r)
+                break
+            except Exception:
+                if attempt == 3:
+                    raise
+                time.sleep(10 * (attempt + 1))
         print(f"published: global {pub['wsi']:.4f} for data year {pub['year']}, {pub['countries']} countries")
         mine = {r["iso3"]: r["wsi"] for r in s["rows"]}
         theirs = {r["iso3"]: r["wsi"] for r in pub["rows"]}

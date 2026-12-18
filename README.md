@@ -21,17 +21,21 @@ lists every country whose score differs.
 ## Check the on-chain record
 
 Each month's global reading is written to a public test network (Polygon Amoy). The record stores a fingerprint
-(`sourceHash`) of the published summary, and from the December 2026 record also of the country table.
+(`sourceHash`) of a small JSON payload: the global score, data year, timestamp and monthly pulse, and from the
+December 2026 record also the SHA-256 of the country table. https://www.watx.io/data/onchain.json archives each
+month's payload next to the hash read back from the chain.
 
 ```bash
 npm install ethers@6
-node record.js wsi-v2.json pulse.json
+curl -O https://www.watx.io/data/onchain.json
+curl -O https://www.watx.io/data/records/202611-wsi.csv
+node record.js --verify onchain.json 202611-wsi.csv
 ```
 
-with the two files downloaded from https://www.watx.io/data/. It prints the payload and its keccak-256 hash for
-both record formats and the SHA-256 of the canonical country file; compare them with `sourceHash` in
-https://www.watx.io/data/onchain.json or on the explorer. Nothing on the test network is for sale or has
-monetary value.
+For every month it hashes the archived payload and compares it with the on-chain `sourceHash`, and checks the
+country file's SHA-256. Compare the hash with the explorer link in onchain.json as well. `recompute.py` prints the
+SHA-256 of the country file it rebuilt from the World Bank, so the chain runs from public data to the record.
+Nothing on the test network is for sale or has monetary value.
 
 ## Files
 

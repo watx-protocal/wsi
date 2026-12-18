@@ -49,11 +49,30 @@ def countries():
     return out
 
 
+def _paged(name, url, per_page=2000):
+    """The same query in pages, for when the API refuses one large response (it answers 502 at times)."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    f = CACHE / f"{date.today():%Y-%m-%d}-{name}.json"
+    if f.exists():
+        return json.loads(f.read_text())
+    first = _get(f"{url}&per_page={per_page}&page=1")
+    rows, pages = list(first[1] or []), int(first[0].get("pages") or 1)
+    for page in range(2, pages + 1):
+        rows += _get(f"{url}&per_page={per_page}&page={page}")[1] or []
+    data = [first[0], rows]
+    f.write_text(json.dumps(data))
+    return data
+
+
 def indicator(key, start=2000):
     """Return ({iso3: {year: value}}, meta) for every country and aggregate."""
     code = INDICATORS[key]
     end = date.today().year
-    data = _cached(key, f"{API}/country/all/indicator/{code}?format=json&per_page=30000&date={start}:{end}")
+    url = f"{API}/country/all/indicator/{code}?format=json&date={start}:{end}"
+    try:
+        data = _cached(key, url + "&per_page=30000")
+    except Exception:
+        data = _paged(key, url)
     if not isinstance(data, list) or len(data) < 2 or data[1] is None:
         raise RuntimeError(f"World Bank returned no data for {code}: {str(data)[:200]}")
     meta = data[0]

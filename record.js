@@ -27,7 +27,31 @@ const sourceHash = (pl) => ethers.keccak256(ethers.toUtf8Bytes(JSON.stringify(pl
 
 module.exports = { canonicalCsv, sha256, payload, sourceHash };
 
-if (require.main === module) {
+// node record.js --verify onchain.json [country.csv]: for every recorded month, hash the payload that
+// onchain.json archives and compare it with the sourceHash on-chain; check the country file's SHA-256 too.
+function verify(onchain, csvText) {
+  let ok = true;
+  for (const e of onchain.epochs || []) {
+    if (!e.payload) { console.log(e.epoch, "no archived payload"); continue; }
+    const h = sourceHash(e.payload), want = (e.chain && e.chain.sourceHash) || e.sourceHash;
+    const good = h === want; ok = ok && good;
+    console.log(e.epoch, good ? "sourceHash matches" : `sourceHash DIFFERS: ${h} vs ${want}`);
+    if (csvText) {
+      const s = sha256(csvText), ref = e.payload.rowsSha256 || e.countryFileSha256;
+      if (ref) console.log(e.epoch, s === ref ? "country file matches" : `country file DIFFERS: ${s} vs ${ref}`);
+      if (ref && s !== ref) ok = false;
+    }
+  }
+  return ok;
+}
+
+module.exports.verify = verify;
+
+if (require.main === module && process.argv[2] === "--verify") {
+  const fs = require("fs");
+  const ok = verify(JSON.parse(fs.readFileSync(process.argv[3])), process.argv[4] ? fs.readFileSync(process.argv[4], "utf8") : null);
+  process.exit(ok ? 0 : 1);
+} else if (require.main === module) {
   const fs = require("fs");
   const w = JSON.parse(fs.readFileSync(process.argv[2]));
   const p = process.argv[3] ? JSON.parse(fs.readFileSync(process.argv[3])) : null;
