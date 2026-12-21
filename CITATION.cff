@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or the index, please cite it as below."
+title: "WATX Water Scarcity Index (WSI): calculation code"
+authors:
+  - name: "WATX"
+version: "2.0"
+license: MIT
+url: "https://www.watx.io/method"
+repository-code: "https://github.com/watx-protocal/wsi"
+keywords: [water scarcity, SDG 6, open data, composite index]

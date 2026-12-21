@@ -1,0 +1,30 @@
+{
+ "title": "WATX Water Scarcity Index (WSI): calculation code",
+ "upload_type": "software",
+ "creators": [
+  {
+   "name": "WATX"
+  }
+ ],
+ "description": "Code that rebuilds the WATX Water Scarcity Index (WSI) v2.0 for 181 countries from public World Bank and UN SDG 6 data (water stress SDG 6.4.2, renewable internal freshwater per person, safely managed drinking water SDG 6.1.1), and checks the monthly on-chain record against the published files. Method: https://www.watx.io/method",
+ "license": "MIT",
+ "keywords": [
+  "water scarcity",
+  "SDG 6",
+  "open data",
+  "composite index",
+  "World Bank"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "https://www.watx.io/method",
+   "relation": "isDocumentedBy",
+   "resource_type": "publication-other"
+  },
+  {
+   "identifier": "https://www.watx.io/data/wsi-v2-countries.csv",
+   "relation": "isSupplementTo",
+   "resource_type": "dataset"
+  }
+ ]
+}
