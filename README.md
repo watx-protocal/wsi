@@ -43,6 +43,7 @@ Nothing on the test network is for sale or has monetary value.
 - `wsi/worldbank.py`: World Bank API client, standard library only
 - `recompute.py`: fetch, compute, write, compare
 - `record.js`: the payload and hash written on-chain
+- `WATXRecord.sol`: the data-only record contract on Polygon mainnet (0xF333C88c5f645F07523415E427c67315d027e90e); no token, cannot hold value
 
 ## Licence
 
