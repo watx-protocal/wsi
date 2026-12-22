@@ -1,7 +1,7 @@
 # WATX Water Scarcity Index (WSI): calculation code
 
-
 DOI (Zenodo archive of each release): [10.5281/zenodo.25518301](https://doi.org/10.5281/zenodo.25518301)
+
 This is the code that computes the WATX Water Scarcity Index v2.0 from public World Bank / UN data.
 It is the same calculation the WATX site runs every month. Method paper: https://www.watx.io/method
 
